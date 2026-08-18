@@ -1,4 +1,5 @@
 from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup as Kb
+from aiogram.enums.button_style import ButtonStyle
 
 # ── Fancy font ──────────────────────────────────────────────────────────
 # Mathematical Sans-Serif Bold block (U+1D5D4…U+1D7F5). Used for headers
@@ -26,35 +27,35 @@ def bold(text: str) -> str:
 # ── Keyboards ───────────────────────────────────────────────────────────
 
 def kb_welcome() -> Kb:
-    return Kb(inline_keyboard=[[InlineKeyboardButton(text="⚡ Generate Session", callback_data="gen_start")]])
+    return Kb(inline_keyboard=[[InlineKeyboardButton(text="⚡ Generate Session", callback_data="gen_start", style=ButtonStyle.PRIMARY)]])
 
 
 def kb_library() -> Kb:
     return Kb(inline_keyboard=[
         [
-            InlineKeyboardButton(text="Pyrogram", callback_data="lib:pyro"),
-            InlineKeyboardButton(text="Telethon", callback_data="lib:tele"),
+            InlineKeyboardButton(text="Pyrogram", callback_data="lib:pyro", style=ButtonStyle.SUCCESS),
+            InlineKeyboardButton(text="Telethon", callback_data="lib:tele", style=ButtonStyle.PRIMARY),
         ],
-        [InlineKeyboardButton(text="✕ Cancel", callback_data="gen_cancel")],
+        [InlineKeyboardButton(text="✕ Cancel", callback_data="gen_cancel", style=ButtonStyle.DANGER)],
     ])
 
 
 def kb_credentials() -> Kb:
     return Kb(inline_keyboard=[
         [
-            InlineKeyboardButton(text="Use Default", callback_data="cred:default"),
-            InlineKeyboardButton(text="Use My Own", callback_data="cred:custom"),
+            InlineKeyboardButton(text="Use Default", callback_data="cred:default", style=ButtonStyle.SUCCESS),
+            InlineKeyboardButton(text="Use My Own", callback_data="cred:custom", style=ButtonStyle.PRIMARY),
         ],
-        [InlineKeyboardButton(text="✕ Cancel", callback_data="gen_cancel")],
+        [InlineKeyboardButton(text="✕ Cancel", callback_data="gen_cancel", style=ButtonStyle.DANGER)],
     ])
 
 
 def kb_cancel_only() -> Kb:
-    return Kb(inline_keyboard=[[InlineKeyboardButton(text="✕ Cancel", callback_data="gen_cancel")]])
+    return Kb(inline_keyboard=[[InlineKeyboardButton(text="✕ Cancel", callback_data="gen_cancel", style=ButtonStyle.DANGER)]])
 
 
 def kb_restart() -> Kb:
-    return Kb(inline_keyboard=[[InlineKeyboardButton(text="⚡ Generate Session", callback_data="gen_start")]])
+    return Kb(inline_keyboard=[[InlineKeyboardButton(text="⚡ Generate Session", callback_data="gen_start", style=ButtonStyle.PRIMARY)]])
 
 
 # ── Message templates ─────────────────────────────────────────────────
