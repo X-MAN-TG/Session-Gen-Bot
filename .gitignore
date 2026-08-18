@@ -1,0 +1,26 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Telegram / Session files
+*.session
+*.session-journal
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# IDE & AI Tooling
+.claude/
+.vscode/
+.idea/
+
+# Logs & System
+*.log
+.DS_Store
