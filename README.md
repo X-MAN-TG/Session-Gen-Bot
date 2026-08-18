@@ -32,15 +32,15 @@
 
 ```
 ┌──────────────┐          ┌───────────────────────┐          ┌──────────────────────────────────┐
-│              │  /start  │                       │  Login   │                                  │
-│ User Chat    ├─────────►│ Bot Layer (aiogram)   ├─────────►│ Auth Layer (Pyrogram / Telethon) │
-│              │          │ (UI & Control Flow)   │  Step    │ (MTProto Client Interface)       │
+│                │  /start  │                            │  Login   │                                        │
+│ User Chat      ├────────►│ Bot Layer (aiogram)       ├────────►│ Auth Layer (Pyrogram / Telethon)       │
+│                │           │ (UI & Control Flow)       │  Step    │ (MTProto Client Interface)             │
 └──────┬───────┘          └───────────┬───────────┘          └─────────────────┬────────────────┘
-       │                              │                                        │
-       │                              ▼                                        ▼
+       │                                   │                                             │
+       │                                   ▼                                            ▼
        │                    ┌───────────────────┐                    ┌───────────────────┐
-       │                    │ Ephemeral Memory  │                    │ Official Telegram │
-       └────────────────────┤ (In-RAM State)    │                    │ MTProto Servers   │
+       │                    │ Ephemeral Memoryh     │                    │ Official Telegram    │
+       └──────── ────────┤ (In-RAM State)        │                    │ MTProto Servers      │
           Recovers String   └───────────────────┘                    └───────────────────┘
 ```
 
