@@ -1,5 +1,3 @@
-"""Presentation layer: fonts, copy, and keyboards. No Telegram calls live
-here — this module only builds text and InlineKeyboardMarkup objects."""
 from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup as Kb
 
 # ── Fancy font ──────────────────────────────────────────────────────────
