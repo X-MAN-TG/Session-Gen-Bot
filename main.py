@@ -1,10 +1,3 @@
-"""Session string generator bot.
-
-Bot layer: aiogram — routing, keyboards, message effects, cleanup.
-Auth layer: Pyrogram or Telethon (user's choice) — spun up only for the
-duration of the login step, to speak MTProto and export a session string.
-Nothing produced here touches disk or a database at any point.
-"""
 import asyncio
 import logging
 import re
@@ -27,13 +20,6 @@ log = logging.getLogger(__name__)
 router = Router()
 
 _HASH_RE = re.compile(r"^[0-9a-fA-F]{32}$")
-
-
-# ── Panel helper ──────────────────────────────────────────────────────
-# A "panel" is the single message we keep reusing to walk a user through
-# the flow. Normal transitions edit it in place (clean, flood-free).
-# Milestone moments (welcome, success) are sent fresh with a message
-# effect, since Telegram effects only fire on newly sent messages.
 
 async def panel(bot: Bot, chat_id: int, text: str, kb=None, effect: str | None = None) -> None:
     old_id = sm.panels.get(chat_id)
@@ -65,9 +51,7 @@ async def _delete_input(message: Message) -> None:
     except Exception:
         pass
 
-
-# ── Entry points ────────────────────────────────────────────────────────
-
+# ── Entry points
 @router.message(CommandStart())
 async def cmd_start(message: Message, bot: Bot) -> None:
     await sm.drop(message.from_user.id, message.chat.id, bot)
@@ -132,9 +116,7 @@ async def cb_cancel(cq: CallbackQuery, bot: Bot) -> None:
     await cq.answer("Cancelled.")
     await panel(bot, cq.message.chat.id, ui.cancelled(), ui.kb_restart())
 
-
-# ── Free-text steps ──────────────────────────────────────────────────────
-
+# ── Free-text steps 
 @router.message(F.text & ~F.text.startswith("/"))
 async def on_text(message: Message, bot: Bot) -> None:
     user_id = message.from_user.id
