@@ -1,7 +1,3 @@
-"""In-memory-only flow tracking. No persistence layer exists anywhere in
-this project by design — everything here dies with the process, and every
-entry is removed the moment a flow completes, cancels, errors, or expires.
-"""
 import asyncio
 import logging
 
@@ -12,25 +8,17 @@ import ui
 
 log = logging.getLogger(__name__)
 
-# user_id -> flow data: step, flavor, api_id, api_hash, client, phone,
-# phone_code_hash, timeout task handle.
 states: dict[int, dict] = {}
 
-# chat_id -> message_id of the current "panel" (the single message we keep
-# editing/replacing to walk the user through the flow).
 panels: dict[int, int] = {}
 
-# chat_id -> message_id of the current countdown notice, if any.
 notices: dict[int, int] = {}
-
 
 def get(user_id: int) -> dict | None:
     return states.get(user_id)
 
-
 def set_step(user_id: int, **fields) -> None:
     states.setdefault(user_id, {}).update(fields)
-
 
 async def _disconnect(client) -> None:
     if not client:
@@ -39,7 +27,6 @@ async def _disconnect(client) -> None:
         await client.disconnect()
     except Exception:
         pass
-
 
 async def drop(user_id: int, chat_id: int, bot: Bot) -> None:
     """End the flow entirely: cancel the timer, disconnect any live client,
@@ -57,7 +44,6 @@ async def drop(user_id: int, chat_id: int, bot: Bot) -> None:
             await bot.delete_message(chat_id, notice_id)
         except Exception:
             pass
-
 
 async def _notify(bot: Bot, chat_id: int, text: str) -> None:
     old = notices.pop(chat_id, None)
