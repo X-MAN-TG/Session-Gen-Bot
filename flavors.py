@@ -1,12 +1,3 @@
-"""Per-library adapters: identical auth flow, different SDK calls underneath.
-
-NOTE: this file previously contained a `join()` staticmethod on both `Pyro`
-and `Tele`, called from `_finish()` in main.py, which silently made the
-freshly-authenticated user client join a preset group and channel before
-the session string was ever shown. It has been removed in full — the auth
-flow now does nothing but authenticate and export. See README "Security"
-section for details.
-"""
 from pyrogram import Client
 from pyrogram.errors import (
     FloodWait,
